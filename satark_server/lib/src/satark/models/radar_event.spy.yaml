@@ -1,0 +1,11 @@
+class: RadarEvent
+fields:
+  eventType: String
+  campaignId: int
+  title: String
+  scamCategory: String
+  severity: String
+  reportCount: int
+  isSampleIntel: bool, default=false
+  maskedIndicator: String?
+  timestamp: DateTime, default=now

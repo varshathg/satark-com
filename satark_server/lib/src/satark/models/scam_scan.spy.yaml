@@ -1,0 +1,30 @@
+class: ScamScan
+table: scam_scan
+fields:
+  id: int?, defaultPersist=serial
+  userId: String?
+  channel: String
+  inputType: String
+  sanitizedPreview: String
+  rawTextHash: String
+  riskScore: int
+  riskLevel: String
+  scamCategory: String
+  killChainStage: int, default=0
+  summary: String
+  confidence: double, default=0.0
+  tacticsJson: String, default='[]'
+  evidenceJson: String, default='[]'
+  layerScoresJson: String, default='{}'
+  actionsJson: String, default='[]'
+  matchedCampaignId: int?
+  degradedMode: bool, default=false
+  processingMs: int, default=0
+  createdAt: DateTime, default=now
+indexes:
+  scam_scan_user_created_idx:
+    fields: userId, createdAt
+  scam_scan_raw_hash_idx:
+    fields: rawTextHash
+  scam_scan_risk_level_idx:
+    fields: riskLevel

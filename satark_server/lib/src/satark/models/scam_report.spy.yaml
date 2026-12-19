@@ -1,0 +1,14 @@
+class: ScamReport
+table: scam_report
+fields:
+  id: int?, defaultPersist=serial
+  scanId: int, relation(parent=scam_scan, onDelete=Cascade)
+  campaignId: int?, relation(parent=threat_campaign, onDelete=SetNull)
+  exposureLevel: String
+  reporterHash: String?
+  createdAt: DateTime, default=now
+indexes:
+  scam_report_scan_idx:
+    fields: scanId
+  scam_report_campaign_idx:
+    fields: campaignId

@@ -1,0 +1,16 @@
+class: ThreatEntity
+table: threat_entity
+fields:
+  id: int?, defaultPersist=serial
+  entityType: String
+  maskedValue: String
+  valueHash: String, unique
+  campaignId: int, relation(parent=threat_campaign, onDelete=Cascade)
+  riskWeight: int, default=50
+  hitCount: int, default=1
+  lastSeenAt: DateTime, default=now
+indexes:
+  threat_entity_campaign_idx:
+    fields: campaignId
+  threat_entity_type_idx:
+    fields: entityType

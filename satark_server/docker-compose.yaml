@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: satark
+      POSTGRES_PASSWORD: "ts0QSVsisvJ07Z3PfwRZWmGDuAJJyIyK"
+    volumes:
+      - satark_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "PFEhOIt8ynxwL1s-I6WL2mlmlKhYsD8Q"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: satark_test
+      POSTGRES_PASSWORD: "vQWraII1ztZkl5Z5B-5JsmeLgsg2tzQS"
+    volumes:
+      - satark_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "D_lmAbPX6YM0Y8YuoUCeKEMWOZX3o7HU"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  satark_data:
+  satark_test_data:

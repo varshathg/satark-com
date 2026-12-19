@@ -1,0 +1,8 @@
+class: SystemHealth
+fields:
+  status: String
+  service: String
+  serverpodVersion: String
+  databaseConnected: bool
+  mode: String
+  timestamp: DateTime, default=now

@@ -1,0 +1,21 @@
+class: ThreatCampaign
+table: threat_campaign
+fields:
+  id: int?, defaultPersist=serial
+  fingerprintHash: String, unique
+  scamCategory: String
+  title: String
+  samplePattern: String
+  senderPattern: String?
+  domainPattern: String?
+  vpaPattern: String?
+  severity: String
+  isSampleIntel: bool, default=false
+  reportCount: int, default=1
+  firstSeenAt: DateTime, default=now
+  lastSeenAt: DateTime, default=now
+indexes:
+  threat_campaign_last_seen_idx:
+    fields: lastSeenAt
+  threat_campaign_category_idx:
+    fields: scamCategory

@@ -1,0 +1,7 @@
+class: IntegrationStatus
+fields:
+  name: String
+  role: String
+  configured: bool
+  required: bool
+  fallbackAvailable: bool

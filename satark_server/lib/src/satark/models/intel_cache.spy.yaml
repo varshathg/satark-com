@@ -1,0 +1,12 @@
+class: IntelCache
+table: intel_cache
+fields:
+  id: int?, defaultPersist=serial
+  cacheKey: String, unique
+  provider: String
+  payloadJson: String
+  expiresAt: DateTime
+  createdAt: DateTime, default=now
+indexes:
+  intel_cache_provider_expires_idx:
+    fields: provider, expiresAt

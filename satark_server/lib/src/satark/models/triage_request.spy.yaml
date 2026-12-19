@@ -1,0 +1,9 @@
+class: TriageRequest
+fields:
+  channel: String
+  inputType: String
+  content: String
+  sender: String?
+  emailHeaders: String?
+  mediaStoragePath: String?
+  languageHint: String?

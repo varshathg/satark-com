@@ -1,0 +1,11 @@
+class: BenchmarkResult
+fields:
+  totalCases: int
+  truePositives: int
+  trueNegatives: int
+  falsePositives: int
+  falseNegatives: int
+  precision: double
+  recall: double
+  avgLatencyMs: int
+  executedAt: DateTime, default=now
